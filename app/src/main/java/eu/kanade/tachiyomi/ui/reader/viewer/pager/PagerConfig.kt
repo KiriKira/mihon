@@ -111,6 +111,12 @@ class PagerConfig(
                 { spreadDetectionChangedListener?.invoke() },
             )
 
+        readerPreferences.dualPageSpreadDetectionExp1
+            .register(
+                { dualPageSpreadDetectionExp1 = it },
+                { spreadDetectionChangedListener?.invoke() },
+            )
+
         readerPreferences.pageAutoRotatePaged
             .register(
                 { pageAutoRotate = it },

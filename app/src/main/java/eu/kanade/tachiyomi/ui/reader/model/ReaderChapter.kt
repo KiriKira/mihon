@@ -2,6 +2,7 @@ package eu.kanade.tachiyomi.ui.reader.model
 
 import eu.kanade.tachiyomi.ui.reader.loader.PageLoader
 import kotlinx.coroutines.flow.MutableStateFlow
+import tachiyomi.core.common.util.system.ChapterSpreadCalibrator
 import tachiyomi.core.common.util.system.logcat
 import tachiyomi.domain.chapter.model.Chapter
 
@@ -27,6 +28,8 @@ data class ReaderChapter(private val loadedChapter: Chapter) {
 
     var pageLoader: PageLoader? = null
 
+    val spreadCalibrator = ChapterSpreadCalibrator()
+
     var requestedPage: Int = 0
 
     private var references = 0
@@ -47,6 +50,7 @@ data class ReaderChapter(private val loadedChapter: Chapter) {
             }
             pageLoader?.recycle()
             pageLoader = null
+            spreadCalibrator.clear()
             state = State.Wait
         }
     }

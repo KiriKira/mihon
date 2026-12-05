@@ -71,6 +71,9 @@ class WebtoonConfig(
         readerPreferences.dualPageAdvancedSpreadDetection
             .register({ dualPageAdvancedSpreadDetection = it }, { imagePropertyChangedListener?.invoke() })
 
+        readerPreferences.dualPageSpreadDetectionExp1
+            .register({ dualPageSpreadDetectionExp1 = it }, { imagePropertyChangedListener?.invoke() })
+
         readerPreferences.pageAutoRotateWebtoon
             .register(
                 { pageAutoRotate = it },

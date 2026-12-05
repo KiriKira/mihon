@@ -12,6 +12,7 @@ import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
 import eu.kanade.tachiyomi.ui.reader.viewer.PageOrientationDetector
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderPageImageView
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderProgressIndicator
+import eu.kanade.tachiyomi.ui.reader.viewer.SpreadSplitHelper
 import eu.kanade.tachiyomi.ui.webview.WebViewActivity
 import eu.kanade.tachiyomi.widget.ViewPagerAdapter
 import kotlinx.coroutines.Dispatchers
@@ -200,7 +201,12 @@ class PagerPageHolder(
         val displayedPage = when {
             !viewer.config.dualPageSplit -> imageSource
             page is InsertPage -> splitInHalf(imageSource)
-            !ImageUtil.isWideImage(imageSource) -> imageSource
+            !ImageUtil.isWideImage(imageSource) -> {
+                if (viewer.config.dualPageSkipSpread && viewer.config.dualPageSpreadDetectionExp1) {
+                    SpreadSplitHelper.recordPortraitPage(page)
+                }
+                imageSource
+            }
             viewer.config.dualPageSkipSpread && !isStitchedPage(imageSource) -> imageSource
             else -> {
                 onPageSplit(page)
@@ -217,10 +223,10 @@ class PagerPageHolder(
     }
 
     private fun isStitchedPage(imageSource: BufferedSource): Boolean {
-        return if (viewer.config.dualPageAdvancedSpreadDetection) {
-            ImageUtil.isWideStitchedPageEnhanced(imageSource)
-        } else {
-            ImageUtil.isWideStitchedPage(imageSource)
+        return when {
+            viewer.config.dualPageSpreadDetectionExp1 -> SpreadSplitHelper.isStitchedWidePage(page, imageSource)
+            viewer.config.dualPageAdvancedSpreadDetection -> ImageUtil.isWideStitchedPageEnhanced(imageSource)
+            else -> ImageUtil.isWideStitchedPage(imageSource)
         }
     }
 

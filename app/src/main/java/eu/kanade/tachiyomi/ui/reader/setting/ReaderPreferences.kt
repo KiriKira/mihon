@@ -147,6 +147,9 @@ class ReaderPreferences(
     val dualPageAdvancedSpreadDetection: Preference<Boolean> =
         preferenceStore.getBoolean("pref_dual_page_advanced_spread_detection", false)
 
+    val dualPageSpreadDetectionExp1: Preference<Boolean> =
+        preferenceStore.getBoolean("pref_dual_page_spread_detection_exp1", false)
+
     // Keep the old storage keys so existing "rotate wide pages" users migrate to auto-rotate.
     val pageAutoRotatePaged: Preference<Boolean> = preferenceStore.getBoolean("pref_dual_page_rotate", false)
 

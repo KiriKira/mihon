@@ -42,6 +42,9 @@ abstract class ViewerConfig(readerPreferences: ReaderPreferences, private val sc
     var dualPageAdvancedSpreadDetection = false
         protected set
 
+    var dualPageSpreadDetectionExp1 = false
+        protected set
+
     var pageAutoRotate = false
         protected set
 

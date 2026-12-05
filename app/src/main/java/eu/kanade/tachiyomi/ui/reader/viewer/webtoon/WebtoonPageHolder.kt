@@ -16,6 +16,7 @@ import eu.kanade.tachiyomi.ui.reader.model.ReaderPage
 import eu.kanade.tachiyomi.ui.reader.viewer.PageOrientationDetector
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderPageImageView
 import eu.kanade.tachiyomi.ui.reader.viewer.ReaderProgressIndicator
+import eu.kanade.tachiyomi.ui.reader.viewer.SpreadSplitHelper
 import eu.kanade.tachiyomi.ui.webview.WebViewActivity
 import eu.kanade.tachiyomi.util.system.dpToPx
 import kotlinx.coroutines.Dispatchers
@@ -219,8 +220,13 @@ class WebtoonPageHolder(
     private suspend fun process(
         imageSource: BufferedSource,
     ): BufferedSource {
-        val displayedPage = if (viewer.config.dualPageSplit && ImageUtil.isWideImage(imageSource)) {
-            if (viewer.config.dualPageSkipSpread && !isStitchedPage(imageSource)) {
+        val displayedPage = if (viewer.config.dualPageSplit) {
+            if (!ImageUtil.isWideImage(imageSource)) {
+                if (viewer.config.dualPageSkipSpread && viewer.config.dualPageSpreadDetectionExp1) {
+                    page?.let { SpreadSplitHelper.recordPortraitPage(it) }
+                }
+                imageSource
+            } else if (viewer.config.dualPageSkipSpread && !isStitchedPage(imageSource)) {
                 imageSource
             } else {
                 val upperSide = if (viewer.config.dualPageInvert) ImageUtil.Side.LEFT else ImageUtil.Side.RIGHT
@@ -239,10 +245,12 @@ class WebtoonPageHolder(
     }
 
     private fun isStitchedPage(imageSource: BufferedSource): Boolean {
-        return if (viewer.config.dualPageAdvancedSpreadDetection) {
-            ImageUtil.isWideStitchedPageEnhanced(imageSource)
-        } else {
-            ImageUtil.isWideStitchedPage(imageSource)
+        return when {
+            viewer.config.dualPageSpreadDetectionExp1 ->
+                page?.let { SpreadSplitHelper.isStitchedWidePage(it, imageSource) }
+                    ?: ImageUtil.isWideStitchedPage(imageSource)
+            viewer.config.dualPageAdvancedSpreadDetection -> ImageUtil.isWideStitchedPageEnhanced(imageSource)
+            else -> ImageUtil.isWideStitchedPage(imageSource)
         }
     }
 

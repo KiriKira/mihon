@@ -90,7 +90,7 @@ private fun calculatePowerOfTwoSampleSize(sourceWidth: Int, targetWidth: Int): I
     return sampleSize
 }
 
-private fun normalizeAnalysisBitmap(bitmap: Bitmap, targetWidth: Int): Bitmap {
+internal fun normalizeAnalysisBitmap(bitmap: Bitmap, targetWidth: Int): Bitmap {
     if (bitmap.width <= targetWidth) return bitmap
 
     val outputWidth = min(targetWidth, bitmap.width)

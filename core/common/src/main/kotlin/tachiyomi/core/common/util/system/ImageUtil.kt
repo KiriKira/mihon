@@ -205,6 +205,63 @@ object ImageUtil {
     }
 
     /**
+     * Analyse a wide image using the opt-in seam-anatomy detector (exp1) and return its
+     * split probability plus measured center seam width for per-chapter calibration.
+     *
+     * Returns `null` when image bounds cannot be inspected or pixel decoding fails.
+     */
+    fun analyzeWidePageSpread(imageSource: BufferedSource): SeamAnatomySpreadDetector.AnalysisResult? {
+        val options = extractImageOptions(imageSource)
+        val outWidth = options.outWidth
+        val outHeight = options.outHeight
+        if (outWidth <= 0 || outHeight <= 0) return null
+
+        val aspect = outWidth.toDouble() / outHeight.toDouble()
+        if (outWidth <= outHeight || aspect >= 2.0) {
+            return SeamAnatomySpreadDetector.AnalysisResult(
+                probability = 0.0,
+                medianSeamWidth = 0.0,
+                pregatePass = false,
+                aspect = aspect,
+            )
+        }
+
+        val targetWidth = SeamAnatomySpreadDetector.ANALYSIS_TARGET_WIDTH
+        val sampleSize = calculateEnhancedSpreadSampleSize(outWidth, targetWidth)
+        val decodeOptions = BitmapFactory.Options().apply {
+            inSampleSize = sampleSize
+            inPreferredConfig = Bitmap.Config.ARGB_8888
+        }
+        val decodedBitmap = try {
+            BitmapFactory.decodeStream(imageSource.peek().inputStream(), null, decodeOptions)
+        } catch (e: Exception) {
+            logcat(LogPriority.WARN) { "Failed to decode image for exp1 spread detection: ${e.message}" }
+            null
+        } ?: return null
+
+        val analysisBitmap = normalizeAnalysisBitmap(decodedBitmap, targetWidth)
+        return try {
+            val w = analysisBitmap.width
+            val h = analysisBitmap.height
+            if (w <= 0 || h <= 0) return null
+            val pixels = IntArray(w * h)
+            analysisBitmap.getPixels(pixels, 0, w, 0, 0, w, h)
+            SeamAnatomySpreadDetector.analyze(
+                pixels = pixels,
+                width = w,
+                height = h,
+                originalWidth = outWidth,
+                originalHeight = outHeight,
+            )
+        } finally {
+            if (analysisBitmap !== decodedBitmap) {
+                analysisBitmap.recycle()
+            }
+            decodedBitmap.recycle()
+        }
+    }
+
+    /**
      * Extract the 'side' part from [BufferedSource] and return it as [BufferedSource].
      */
     fun splitInHalf(imageSource: BufferedSource, side: Side): BufferedSource {

@@ -157,9 +157,25 @@ private fun ColumnScope.PagerViewerSettings(viewModel: ReaderSettingsViewModel) 
             pref = viewModel.preferences.dualPageSplitSkipSpread,
         )
         if (skipSpread) {
+            val advancedSpread by viewModel.preferences.dualPageAdvancedSpreadDetection.collectAsState()
+            val exp1Spread by viewModel.preferences.dualPageSpreadDetectionExp1.collectAsState()
             CheckboxItem(
                 label = stringResource(MR.strings.pref_dual_page_advanced_spread_detection),
-                pref = viewModel.preferences.dualPageAdvancedSpreadDetection,
+                checked = advancedSpread,
+                onClick = {
+                    val enabled = !advancedSpread
+                    viewModel.preferences.dualPageAdvancedSpreadDetection.set(enabled)
+                    if (enabled) viewModel.preferences.dualPageSpreadDetectionExp1.set(false)
+                },
+            )
+            CheckboxItem(
+                label = stringResource(MR.strings.pref_dual_page_spread_detection_exp1),
+                checked = exp1Spread,
+                onClick = {
+                    val enabled = !exp1Spread
+                    viewModel.preferences.dualPageSpreadDetectionExp1.set(enabled)
+                    if (enabled) viewModel.preferences.dualPageAdvancedSpreadDetection.set(false)
+                },
             )
         }
     }
@@ -231,9 +247,25 @@ private fun ColumnScope.WebtoonViewerSettings(viewModel: ReaderSettingsViewModel
             pref = viewModel.preferences.dualPageSplitSkipSpread,
         )
         if (skipSpread) {
+            val advancedSpread by viewModel.preferences.dualPageAdvancedSpreadDetection.collectAsState()
+            val exp1Spread by viewModel.preferences.dualPageSpreadDetectionExp1.collectAsState()
             CheckboxItem(
                 label = stringResource(MR.strings.pref_dual_page_advanced_spread_detection),
-                pref = viewModel.preferences.dualPageAdvancedSpreadDetection,
+                checked = advancedSpread,
+                onClick = {
+                    val enabled = !advancedSpread
+                    viewModel.preferences.dualPageAdvancedSpreadDetection.set(enabled)
+                    if (enabled) viewModel.preferences.dualPageSpreadDetectionExp1.set(false)
+                },
+            )
+            CheckboxItem(
+                label = stringResource(MR.strings.pref_dual_page_spread_detection_exp1),
+                checked = exp1Spread,
+                onClick = {
+                    val enabled = !exp1Spread
+                    viewModel.preferences.dualPageSpreadDetectionExp1.set(enabled)
+                    if (enabled) viewModel.preferences.dualPageAdvancedSpreadDetection.set(false)
+                },
             )
         }
         CheckboxItem(

@@ -420,6 +420,7 @@
     <string name="pref_page_force_upright">Force current page upright</string>
     <string name="pref_page_force_upright_summary">Uses on-device Chinese text recognition to correct the displayed page orientation</string>
     <string name="pref_dual_page_advanced_spread_detection">Enhanced spread detection</string>
+    <string name="pref_dual_page_spread_detection_exp1">Enhanced spread detection - exp1</string>
     <string name="pref_foldable_cutout_avoidance">Keep pages clear of the camera on foldables</string>
     <string name="pref_foldable_system_rotation">Rotate the whole system UI on foldables (requires “Modify system settings”)</string>
     <string name="foldable_rotation_permission_missing">“Modify system settings” isn’t allowed, only the page is rotated</string>

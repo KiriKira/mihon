@@ -677,6 +677,7 @@
     <string name="pref_page_force_upright">强制本页正向显示</string>
     <string name="pref_page_force_upright_summary">在本机根据汉字方向判断并修正本页朝向</string>
     <string name="pref_dual_page_advanced_spread_detection">增强大跨页识别</string>
+    <string name="pref_dual_page_spread_detection_exp1">增强大跨页识别-exp1</string>
     <string name="pref_foldable_cutout_avoidance">折叠屏自动避开摄像头遮挡</string>
     <string name="pref_foldable_system_rotation">折叠屏旋转整个系统界面（需授予“修改系统设置”权限）</string>
     <string name="foldable_rotation_permission_missing">未授予“修改系统设置”权限，仅旋转漫画内容</string>
